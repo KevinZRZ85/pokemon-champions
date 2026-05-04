@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pokemon-red: #E60012;
+  --color-pokemon-blue: #3B4CCA;
+  --color-pokemon-yellow: #FFDE00;
+  --color-pokemon-dark: #1A1A2E;
+  --color-pokemon-card: #16213E;
+  --color-pokemon-accent: #0F3460;
+}
+
+body {
+  background-color: var(--color-pokemon-dark);
+  color: white;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(230, 0, 18, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(230, 0, 18, 0.8); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
