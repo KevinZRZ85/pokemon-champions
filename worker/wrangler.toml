@@ -1,0 +1,10 @@
+name = "pokemon-champions-api"
+main = "index.ts"
+compatibility_date = "2024-01-01"
+
+[build]
+command = ""
+
+[[kv_namespaces]]
+binding = "BATTLES"
+id = "pokemon_battles_kv"
