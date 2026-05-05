@@ -83,7 +83,7 @@ export default function BattleArenaClient() {
   const fetchBattle = useCallback(async () => {
     if (!battleId) return;
     try {
-      const res = await fetch(`https://pokemon-champions-api.zhengrongze85.workers.dev/api/battles/${battleId}`);
+      const res = await fetch(`/api/battles/${battleId}`);
       const data = await res.json();
       if (data.success) {
         setBattle(data.data);
@@ -95,7 +95,7 @@ export default function BattleArenaClient() {
         for (const id of uniqueIds) {
           if (!details.has(id)) {
             try {
-              const pRes = await fetch(`https://pokemon-champions-api.zhengrongze85.workers.dev/api/pokemon/${id}`);
+              const pRes = await fetch(`/api/pokemon/${id}`);
               const pData = await pRes.json();
               if (pData.success) {
                 details.set(id, pData.data);
@@ -130,7 +130,7 @@ export default function BattleArenaClient() {
       const p1Current = battle.player1Team[0];
       const p2Current = battle.player2Team[0];
 
-      const res = await fetch(`https://pokemon-champions-api.zhengrongze85.workers.dev/api/battles/${battleId}/turn`, {
+      const res = await fetch(`/api/battles/${battleId}/turn`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

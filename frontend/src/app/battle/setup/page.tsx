@@ -34,7 +34,7 @@ export default function BattleSetupPage() {
 
   const fetchPokemon = async () => {
     try {
-      const res = await fetch('https://pokemon-champions-api.zhengrongze85.workers.dev/api/pokemon?limit=151');
+      const res = await fetch('/api/pokemon?limit=151');
       const data = await res.json();
       if (data.success) {
         setPokemon(data.data);
@@ -62,7 +62,7 @@ export default function BattleSetupPage() {
       // Random opponent team
       const opponentTeam = [3, 6, 9, 25, 65, 94].slice(0, Math.max(1, selectedTeam.length));
       
-      const res = await fetch('https://pokemon-champions-api.zhengrongze85.workers.dev/api/battles/create', {
+      const res = await fetch('/api/battles/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
